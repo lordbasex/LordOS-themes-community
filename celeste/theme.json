@@ -5,7 +5,7 @@
   "community": true,
   "author": "u/ExcuseOutside4981",
   "license": "MIT",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minLordOS": "0.8.9.6.3",
   "sketch": { "rail": true, "frame": true },
   "desktopArrows": true,

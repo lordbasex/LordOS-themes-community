@@ -8,7 +8,7 @@
 import {
   BatteryGlyph, BluetoothGlyph, PrivacyIndicators, ScrollView, StatusItems, Text, View, activeDesktop, defaultSink, desktopList,
   desktopName, dndActive, dockActivate, dockMenu, formatTime, sharedTicker, spotlight, switchDesktop, t as tr,
-  useBattery, useBluetooth, useDockEntries, useSound, useStore, windowIcon,
+  statusItems, useBattery, useBluetooth, useDockEntries, useSound, useStore, windowIcon,
 } from '@lordos/sdk';
 import { memo, useState } from 'react';
 import { BAR_W } from '../model.js';
@@ -17,6 +17,8 @@ import { Menu } from './Menu.jsx';
 
 // one timer for every bar's clock (sdk/ticker.js)
 const clockTicker = sharedTicker((d) => formatTime(d), 1000);
+// each status item's height in the rail's group: its icon (14 to 18 px) with the quick status' spacing around it
+const STATUS_H = 30;
 // The app's icon is drawn directly: a component handed to a memo() component as a prop reaches it as a plain callback
 // in a community theme (the facade sanitizes a memo's props), and draws nothing.
 
@@ -91,13 +93,21 @@ const Running = memo(function Running({ cx, t }) {
   );
 });
 
-// The camera, microphone and screen indicators and the apps' status items (sdk/statusitems.js), drawn by LordOS's own
-// <StatusItems> (a community theme never renders an item's component itself): in a row as wide as the bar
+// The camera, microphone and screen indicators, then the apps' status items (sdk/statusitems.js: Cleaner, Cloud, the
+// on-screen keyboard, Linux apps' tray icons…), drawn by LordOS's own <StatusItems> (a community theme never renders an
+// item's component itself). The items stand one under the other (vertical: a row of them was wider than the bar and
+// cut, a cloud's "!" badge left alone) in a rounded group like the quick status below, tinted like its icons; each keeps
+// its own click and menu. The group has no padding of its own, so it takes no room when no item draws anything.
 const Status = memo(function Status({ cx }) {
+  const items = useStore(statusItems);
   return (
-    <View style={{ alignItems: 'center', gap: 2, width: BAR_W - 8, overflow: 'hidden' }}>
+    <View style={{ alignItems: 'center', gap: 6, width: BAR_W - 8 }}>
       <PrivacyIndicators size={8} />
-      <StatusItems color={cx.sub} height={26} />
+      {items.length ? (
+        <View style={{ alignItems: 'center', paddingHorizontal: 3, borderRadius: 18, backgroundColor: cx.surface, overflow: 'hidden' }}>
+          <StatusItems vertical color={cx.primary} height={STATUS_H} />
+        </View>
+      ) : null}
     </View>
   );
 });
