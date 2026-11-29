@@ -1,0 +1,23 @@
+{
+  "id": "celeste",
+  "name": "Celeste",
+  "description": "A screen frame with a side bar and drawers that slide out of its edges. Adapted for LordOS by the LordOS team; inspired by Caelestia Shell (caelestia-dots/shell).",
+  "community": true,
+  "author": "u/ExcuseOutside4981",
+  "license": "MIT",
+  "version": "1.0.0",
+  "minLordOS": "0.8.9.6.3",
+  "sketch": { "rail": true, "frame": true },
+  "desktopArrows": true,
+  "wallpaper": { "id": "anime-15-shooting-stars" },
+  "capabilities": ["bluetooth", "sound", "battery", "brightness", "media", "notifications"],
+  "options": [
+    { "key": "scheme", "label": "theme-celeste.opt.scheme", "hint": "theme-celeste.opt.schemeHint", "default": "lavender",
+      "choices": [["lavender", "theme-celeste.scheme.lavender"], ["rose", "theme-celeste.scheme.rose"], ["sky", "theme-celeste.scheme.sky"], ["mint", "theme-celeste.scheme.mint"], ["sand", "theme-celeste.scheme.sand"]] },
+    { "key": "surface", "label": "theme-celeste.opt.surface", "hint": "theme-celeste.opt.surfaceHint", "default": "solid",
+      "choices": [["clear", "theme-celeste.surface.clear"], ["glass", "theme-celeste.surface.glass"], ["solid", "theme-celeste.surface.solid"], ["opaque", "theme-celeste.surface.opaque"]] },
+    { "key": "hover", "label": "theme-celeste.opt.hover", "hint": "theme-celeste.opt.hoverHint", "toggle": true, "default": true },
+    { "key": "wpEffect", "label": "theme-celeste.opt.wpEffect", "default": "fade",
+      "choices": [["none", "theme-celeste.fx.none"], ["fade", "theme-celeste.fx.fade"], ["curtain", "theme-celeste.fx.curtain"], ["blinds", "theme-celeste.fx.blinds"], ["shutter", "theme-celeste.fx.shutter"], ["zoom", "theme-celeste.fx.zoom"]] }
+  ]
+}

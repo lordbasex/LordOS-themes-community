@@ -1,0 +1,26 @@
+# Meridian
+
+A dock-free LordOS desktop style by **TarsiusDev** (MIT): one floating island at the top of each display holds the
+launcher, the minimized windows, the focused window and its app's menus, what is playing, LordOS's status items, the
+battery and the clock. Windows get the whole display below it.
+
+Adapted for LordOS by the LordOS team: rewritten for LordOS's real SDK from TarsiusDev's submission
+(lordbasex/LordOS#275), keeping its layout, palette, shapes, wallpapers and texts; published here with the author's
+agreement.
+
+For LordOS 0.8.9.6.2 or later, installed as a community theme (Settings → Appearance → Install from a File…).
+
+- **Island** (`components/Island.jsx`): Apps · minimized windows · the focused window (click: the open windows) · ≡
+  (the app's menus) · privacy indicators, status items, battery, clock (click: Quick Settings). It turns into a
+  "now playing" pill, outlined in the accent, while a LordOS player plays.
+- **Launcher**: search and a grid of every app; arrows (mirrored right to left), Enter, Escape; ❖ alone opens it.
+- **Quick Settings**: Dark Mode, Transparency, the accent (Meridian's teal or LordOS's six), now playing, battery,
+  Settings…, Lock Screen, Log Out, Restart…, Shut Down…. Wi-Fi, Bluetooth, volume and brightness are LordOS's to
+  change (its status items and Settings), never a community theme's.
+- **Options** (Settings → Appearance): the island's colour (teal / Appearance accent) and the wallpaper (Meridian's
+  pictures / the person's own, per display).
+- Capabilities it reads: `battery`, `media`.
+- Texts: `locales/<language>.json` (namespace `theme-meridian`) in all 35 LordOS languages, plus LordOS's own `shell.*`
+  keys for the common words.
+
+Checked with lordos-theme-kit 0.1.0 (`check`) and LordOS's `lord-themec`; screenshots taken headless.

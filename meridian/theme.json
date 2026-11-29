@@ -1,0 +1,53 @@
+{
+  "id": "meridian",
+  "name": "Meridian",
+  "description": "A dock-free desktop: one floating island at the top with the launcher, minimized windows, now playing and quick settings.",
+  "community": true,
+  "author": "TarsiusDev",
+  "email": "nzlpakaya@proton.me",
+  "organization": "TarsiusDev",
+  "license": "MIT",
+  "version": "1.1.1",
+  "minLordOS": "0.8.9.6.2",
+  "sketch": {
+    "menubar": true
+  },
+  "capabilities": [
+    "battery",
+    "media"
+  ],
+  "options": [
+    {
+      "key": "accent",
+      "label": "theme-meridian.opt.accent",
+      "hint": "theme-meridian.opt.accentHint",
+      "default": "teal",
+      "choices": [
+        [
+          "teal",
+          "theme-meridian.accent.teal"
+        ],
+        [
+          "system",
+          "theme-meridian.accent.system"
+        ]
+      ]
+    },
+    {
+      "key": "wallpaper",
+      "label": "theme-meridian.opt.wallpaper",
+      "hint": "theme-meridian.opt.wallpaperHint",
+      "default": "meridian",
+      "choices": [
+        [
+          "meridian",
+          "theme-meridian.wallpaper.meridian"
+        ],
+        [
+          "system",
+          "theme-meridian.wallpaper.system"
+        ]
+      ]
+    }
+  ]
+}

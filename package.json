@@ -1,0 +1,11 @@
+{
+  "name": "lordos-themes-community",
+  "private": true,
+  "type": "module",
+  "description": "Desktop styles for LordOS made by its community",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tests/celeste_model_test.mjs"
+  }
+}
