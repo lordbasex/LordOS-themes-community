@@ -24,6 +24,9 @@ For LordOS 0.8.9.6.2 or later, installed as a community theme (Settings → Appe
 - **Options** (Settings → Appearance): the island's colour (teal / Appearance accent) and the wallpaper (Meridian's
   pictures / the person's own, per display).
 - Capabilities it reads: `battery`, `media`.
+- LordOS settings it follows (`theme.json` `supports`, LordOS 0.8.9.6.3): Transparency, the window buttons' side, the
+  Window menu's tiling options and browsers' tabs in the title bar. It has no Dock, doesn't snap windows to the edges
+  and keeps its own title bar size, so Settings doesn't offer those for it; the accent is its own option (above).
 - Texts: `locales/<language>.json` (namespace `theme-meridian`) in all 35 LordOS languages, plus LordOS's own `shell.*`
   keys for the common words.
 

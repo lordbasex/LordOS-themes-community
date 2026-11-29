@@ -7,7 +7,7 @@
   "email": "nzlpakaya@proton.me",
   "organization": "TarsiusDev",
   "license": "MIT",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "minLordOS": "0.8.9.6.2",
   "sketch": {
     "menubar": true
@@ -16,6 +16,13 @@
     "battery",
     "media"
   ],
+  "supports": [
+    "transparency",
+    "windowButtonSide",
+    "windowMenuTiling",
+    "browserTabs"
+  ],
+  "windowButtonsDefault": "right",
   "options": [
     {
       "key": "accent",

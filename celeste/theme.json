@@ -11,6 +11,8 @@
   "desktopArrows": true,
   "wallpaper": { "id": "anime-15-shooting-stars" },
   "capabilities": ["bluetooth", "sound", "battery", "brightness", "media", "notifications"],
+  "supports": ["accent", "transparency", "windowButtonSize", "windowButtonSide", "windowMenuTiling", "snap", "browserTabs"],
+  "windowButtonsDefault": "left",
   "options": [
     { "key": "scheme", "label": "theme-celeste.opt.scheme", "hint": "theme-celeste.opt.schemeHint", "default": "lavender",
       "choices": [["lavender", "theme-celeste.scheme.lavender"], ["rose", "theme-celeste.scheme.rose"], ["sky", "theme-celeste.scheme.sky"], ["mint", "theme-celeste.scheme.mint"], ["sand", "theme-celeste.scheme.sand"]] },
