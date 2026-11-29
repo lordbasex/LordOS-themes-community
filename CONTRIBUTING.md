@@ -25,7 +25,12 @@ after the style's id, with its source exactly as LordOS installs it.
 5. **Screenshots**, `screenshots/dark.png` and `screenshots/light.png` (about 1280 × 720), taken headless with the kit
    (`scripts/screenshot.sh <id> --lordos <checkout> --variants "en:dark en:light"`, which installs and runs it as a
    community theme) with an app window open and a demo identity: no real name, account, host name or machine.
-6. **`node tools/build.mjs <id>` builds its `.zip`**, and you installed that `.zip` on a LordOS with Settings →
+6. **`listing.json`**, its entry in the catalog of styles on lordos.org and in Settings → Appearance: `categories`
+   (`familiar`, `productivity`, `minimal`, `retro`, `anime`), a `description` of at most 280 characters and one to five
+   `points` of at most 90, in English at least (any other language you know is welcome). It stays in this repository
+   (lordos-theme-kit never packages it). Before merging, the LordOS team adds every other language LordOS has, as
+   `tools/themes-catalog.mjs build --release` requires.
+7. **`node tools/build.mjs <id>` builds its `.zip`**, and you installed that `.zip` on a LordOS with Settings →
    Appearance → Install from a File… and used it for a while.
 
 Then add its row to the table in `README.md` (dark and light pictures, name, one line, author, licence, id, version).
