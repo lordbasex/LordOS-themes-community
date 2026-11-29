@@ -10,6 +10,10 @@ agreement.
 
 For LordOS 0.8.9.6.2 or later, installed as a community theme (Settings → Appearance → Install from a File…).
 
+| Dark | Light |
+|---|---|
+| ![Dark mode: the island at the top, Text Editor and Calculator over Meridian's dark wallpaper](screenshots/dark.png) | ![Light mode: the island at the top, Text Editor and Calculator over Meridian's light wallpaper](screenshots/light.png) |
+
 - **Island** (`components/Island.jsx`): Apps · minimized windows · the focused window (click: the open windows) · ≡
   (the app's menus) · privacy indicators, status items, battery, clock (click: Quick Settings). It turns into a
   "now playing" pill, outlined in the accent, while a LordOS player plays.

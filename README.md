@@ -7,10 +7,10 @@ terminal, passwords, administrator actions or the network's settings; it only re
 declares). LordOS's own styles (Flow, Classic, Workspaces, Luna) are in
 [LordOS-themes-official](https://github.com/lordbasex/LordOS-themes-official).
 
-| Dark and light | Style | Author | License | Id | Version |
-|---|---|---|---|---|---|
-| <a href="celeste/"><img src="celeste/screenshots/dark.png" width="220" alt="Celeste, dark mode"></a> <a href="celeste/"><img src="celeste/screenshots/light.png" width="220" alt="Celeste, light mode"></a> | **[Celeste](celeste/)**<br>A screen frame with a side bar and drawers that slide out of its edges. Adapted for LordOS by the LordOS team; inspired by Caelestia Shell. | u/ExcuseOutside4981 | MIT | `celeste` | 1.0.0 (LordOS 0.8.9.6.3 or later) |
-| <a href="meridian/"><img src="meridian/screenshots/dark.png" width="220" alt="Meridian, dark mode"></a> <a href="meridian/"><img src="meridian/screenshots/light.png" width="220" alt="Meridian, light mode"></a> | **[Meridian](meridian/)**<br>A dock-free desktop: one floating island at the top with the launcher, minimized windows, now playing and quick settings. Adapted for LordOS by the LordOS team. | TarsiusDev | MIT | `meridian` | 1.1.1 (LordOS 0.8.9.6.2 or later) |
+| Dark and light | Style | Id | Version |
+|---|---|---|---|
+| <a href="celeste/"><img src="celeste/screenshots/dark.png" width="220" alt="Celeste, dark mode"></a> <a href="celeste/"><img src="celeste/screenshots/light.png" width="220" alt="Celeste, light mode"></a> | **[Celeste](celeste/)**<br>A screen frame with a side bar and drawers that slide out of its edges. Adapted for LordOS by the LordOS team; inspired by Caelestia Shell. | `celeste` | 1.0.0 (LordOS 0.8.9.6.3 or later) |
+| <a href="meridian/"><img src="meridian/screenshots/dark.png" width="220" alt="Meridian, dark mode"></a> <a href="meridian/"><img src="meridian/screenshots/light.png" width="220" alt="Meridian, light mode"></a> | **[Meridian](meridian/)**<br>A dock-free desktop: one floating island at the top with the launcher, minimized windows, now playing and quick settings. Adapted for LordOS by the LordOS team. | `meridian` | 1.1.1 (LordOS 0.8.9.6.2 or later) |
 
 More styles are coming: each one is published here once its author agrees and it has passed review.
 
@@ -26,8 +26,8 @@ Settings marks it "Community · unofficial" and asks you once to trust its autho
 3. Confirm that you trust its author, then apply it in **Desktop style**.
 
 If a style misbehaves, LordOS's watchdog takes it off by itself, and **Ctrl+Alt+Shift+Backspace** always brings Flow back.
-A signed catalog, so styles can be found and installed from Settings without downloading a file, is coming
-([its proposed format](docs/CATALOG-FORMAT.md)).
+From LordOS 0.8.9.6.3 (in development), Settings → Appearance also lists these styles from LordOS's signed catalog
+([lordos.org/themes](https://lordos.org/themes/)), so they install with one click ([its format](docs/CATALOG-FORMAT.md)).
 
 ## Build the .zip
 
@@ -45,6 +45,13 @@ fixed timestamps: the same files always give the same bytes), never its screensh
 
 Send a pull request with a folder of your own: see [CONTRIBUTING.md](CONTRIBUTING.md). In short: a licence that lets us
 publish it (MIT or compatible), your name in `theme.json`, `check.mjs` passing, and dark and light screenshots.
+
+## Credits
+
+- **Celeste**: by u/ExcuseOutside4981 (Reddit), MIT. Adapted for LordOS by the LordOS team; inspired by Caelestia Shell
+  ([caelestia-dots/shell](https://github.com/caelestia-dots/shell)).
+- **Meridian**: by TarsiusDev, MIT. Adapted for LordOS by the LordOS team from lordbasex/LordOS#275, with the author's
+  agreement.
 
 ## License
 
