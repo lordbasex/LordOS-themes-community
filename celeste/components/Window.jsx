@@ -8,10 +8,15 @@
 // (<WindowShell>, wm.beginMove); a maximized window is dragged out of its place by JS and snaps where it is dropped.
 // A Linux app that draws its own bar (args.csd, decided on every render) gets only its content, the shadow and the
 // window menu where it asks for one (w.windowMenu).
+// (LordOS 0.8.9.6.3, "Linux apps: one menu bar") A Linux app has its own menus, so its window gets no menu strip: the
+// app's icon with a small ▾ sits at the start of the title, on the side away from the lights, and opens the window menu
+// (LordOS's systemMenuItems: Restore, Move, Size, Minimize, Maximize, Snap ›, Move to another display ›, Move to
+// Desktop ›, Always on Top, Speech ›, "Show LordOS's menu row in this app", Close); so do a right click on the title,
+// Alt+Space and the app's own bar. LordOS's apps keep their strip and their right-click menu.
 import {
   AppHost, Text, View, WindowShell, SeamCover, addListener, addMenuBarKeys, appGroup, appMenuItems, barIndex, getApp,
   snapZoneAt, solidOver, t as tr, useMenusWithSpeech, useWindowButtons, webHelpItems, windowAccent, windowMenuItems,
-  windowTitle, wm,
+  windowTitle, wm, windowIcon, systemMenuItems, openWindowMenu, useLinuxMenuRow, ownMenusWindow, direction,
 } from '@lordos/sdk';
 import { memo, useEffect, useRef, useState } from 'react';
 import { Menu } from './Menu.jsx';
@@ -109,8 +114,30 @@ function AppMenuStrip({ t, win, focused, transparent }) {
   return menus.length ? <MenuStrip t={t} win={win} focused={focused} menus={menus} transparent={transparent} /> : null;
 }
 
-// the right click on the title: the app's menu and the Window menu
-const titleItems = (win) => [...appMenuItems(win.id), '-', ...windowMenuItems(win.id)];
+// the right click on the title: the app's menu and the Window menu (a Linux app's window: LordOS's window menu)
+const titleItems = (win, linux) => (linux ? systemMenuItems(win.id, { flavor: 'windows' }) : [...appMenuItems(win.id), '-', ...windowMenuItems(win.id)]);
+
+// A Linux app's icon with a small ▾: a click opens the window menu under it
+function MenuIcon({ t, win }) {
+  const ref = useRef(null);
+  const [hover, setHover] = useState(false);
+  const Icon = windowIcon(win);
+  const open = () => {
+    const n = ref.current;
+    if (!n) { openWindowMenu(win.id); return; }
+    const [x, y, w, h] = lord.getLayout(n.id);
+    openWindowMenu(win.id, { x: direction() === 'rtl' ? x + w : x, y: y + h + 4 });
+  };
+  return (
+    <View ref={ref} title={tr('shell.window.menuButton')} accessibilityLabel={tr('shell.window.menuButton')} onMouseDown={(e) => e.stopPropagation()} onClick={open}
+      onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 3, height: 24, paddingHorizontal: 6, borderRadius: 12,
+        backgroundColor: hover || win.windowMenu ? t.hover : 'transparent' }}>
+      {Icon ? <Icon size={16} /> : <View style={{ width: 16, height: 16 }} />}
+      <Text style={{ fontSize: 9, color: t.textDim }}>▾</Text>
+    </View>
+  );
+}
 
 // fx: the minimize effect ({ p: 0..1, x, y }): the frame shrinks towards the bar
 function fxStyle(fx, geo) {
@@ -122,7 +149,12 @@ function fxStyle(fx, geo) {
 
 function WindowFrame({ win, app, t, focused, fx }) {
   const drag = useRef(null);
-  const [menu, setMenu] = useState(null);
+  const row = useLinuxMenuRow(win);
+  const linux = ownMenusWindow(win);
+  const wmenu = win.windowMenu;
+  const menuOf = () => (
+    <Menu t={t} x={wmenu.x} y={wmenu.y} nested={linux} keys={!!wmenu.keys} width={250} onClose={() => wm.closeWindowMenu(win.id)} items={titleItems(win, linux)} />
+  );
   const { atStart, order, px } = useWindowButtons(true);
   const bar = px(TITLE_H);
   const geo = wm.frame(win);
@@ -150,7 +182,6 @@ function WindowFrame({ win, app, t, focused, fx }) {
   }, [win.id, win.w, geo.y, bar]);
 
   if (win.args?.csd || app.ownFrame) {
-    const wmenu = win.windowMenu;
     return (
       <WindowShell win={win} leaving={!!fx} onMouseDown={() => wm.focus(win.id)}
         style={{ ...(app.ownFrame ? { borderRadius: radius, overflow: 'hidden' } : null), boxShadow: focused ? t.shadow : t.shadowDim, ...fxs }}>
@@ -161,7 +192,7 @@ function WindowFrame({ win, app, t, focused, fx }) {
             <Lights win={win} t={t} focused={focused} order={order} px={px} />
           </View>
         ) : null}
-        {wmenu ? <Menu t={t} x={wmenu.x} y={wmenu.y} onClose={() => wm.closeWindowMenu(win.id)} items={titleItems(win)} /> : null}
+        {wmenu ? menuOf() : null}
       </WindowShell>
     );
   }
@@ -176,19 +207,21 @@ function WindowFrame({ win, app, t, focused, fx }) {
       ...fxs,
     }}>
       <View onMouseDown={(e) => { if (e.button) return; if (!wm.beginMove(win.id)) drag.current = { x0: e.x, y0: e.y, rel: geo.w ? (e.x - geo.x) / geo.w : 0.5, moving: false }; }}
-        onDoubleClick={() => wm.toggleMaximize(win.id)} onContextMenu={(e) => setMenu({ x: e.x, y: e.y })}
+        onDoubleClick={() => wm.toggleMaximize(win.id)} onContextMenu={(e) => openWindowMenu(win.id, { x: e.x, y: e.y })}
         style={{ height: bar, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, backgroundColor: focused ? t.titleBg : t.titleBgBlur }}>
         {app.transparent ? <SeamCover color={focused ? t.titleBg : t.titleBgBlur} below={2} /> : null}
         <Text style={{ position: 'absolute', left: 0, right: 0, top: 0, lineHeight: bar, textAlign: 'center', fontSize: 12, fontWeight: 600,
           color: focused ? t.text : t.textDim, pointerEvents: 'none', whiteSpace: 'nowrap', textOverflow: 'ellipsis', paddingHorizontal: px(84) }}>{windowTitle(win)}</Text>
+        {linux && !row && !atStart ? <MenuIcon t={t} win={win} /> : null}
         {atStart ? null : <View style={{ flex: 1 }} />}
         <Lights win={win} t={t} focused={focused} order={order} px={px} />
+        {linux && !row && atStart ? <><View style={{ flex: 1 }} /><MenuIcon t={t} win={win} /></> : null}
       </View>
       <View style={{ height: 1, backgroundColor: app.transparent ? solidOver(t.separator, t.titleBg) : t.separator }} />
       <AppMenuStrip t={t} win={win} focused={focused} transparent={!!app.transparent} />
       <View style={{ flex: 1 }}><AppHost id={win.id} focused={focused} /></View>
       {windowAccent(win) ? <View style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 3, backgroundColor: windowAccent(win), pointerEvents: 'none' }} /> : null}
-      {menu ? <Menu t={t} x={menu.x} y={menu.y} onClose={() => setMenu(null)} items={titleItems(win)} /> : null}
+      {wmenu ? menuOf() : null}
     </WindowShell>
   );
 }
