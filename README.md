@@ -9,8 +9,8 @@ declares). LordOS's own styles (Flow, Classic, Workspaces, Luna) are in
 
 | Dark and light | Style | Id | Version |
 |---|---|---|---|
-| <a href="celeste/"><img src="celeste/screenshots/dark.png" width="220" alt="Celeste, dark mode"></a> <a href="celeste/"><img src="celeste/screenshots/light.png" width="220" alt="Celeste, light mode"></a> | **[Celeste](celeste/)**<br>A screen frame with a side bar and drawers that slide out of its edges. Adapted for LordOS by the LordOS team; inspired by Caelestia Shell. | `celeste` | 1.0.0 (LordOS 0.8.9.6.3 or later) |
-| <a href="meridian/"><img src="meridian/screenshots/dark.png" width="220" alt="Meridian, dark mode"></a> <a href="meridian/"><img src="meridian/screenshots/light.png" width="220" alt="Meridian, light mode"></a> | **[Meridian](meridian/)**<br>A dock-free desktop: one floating island at the top with the launcher, minimized windows, now playing and quick settings. Adapted for LordOS by the LordOS team. | `meridian` | 1.1.1 (LordOS 0.8.9.6.2 or later) |
+| <a href="celeste/"><img src="celeste/screenshots/dark.png" width="220" alt="Celeste, dark mode"></a> <a href="celeste/"><img src="celeste/screenshots/light.png" width="220" alt="Celeste, light mode"></a> | **[Celeste](celeste/)**<br>A screen frame with a side bar and drawers that slide out of its edges. Adapted for LordOS by the LordOS team; inspired by Caelestia Shell. | `celeste` | 1.1.0 (LordOS 0.8.9.6.3 or later) |
+| <a href="meridian/"><img src="meridian/screenshots/dark.png" width="220" alt="Meridian, dark mode"></a> <a href="meridian/"><img src="meridian/screenshots/light.png" width="220" alt="Meridian, light mode"></a> | **[Meridian](meridian/)**<br>A dock-free desktop: one floating island at the top with the launcher, minimized windows, now playing and quick settings. Adapted for LordOS by the LordOS team. | `meridian` | 1.2.0 (LordOS 0.8.9.6.3 or later) |
 
 More styles are coming: each one is published here once its author agrees and it has passed review.
 

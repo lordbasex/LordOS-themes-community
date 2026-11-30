@@ -7,7 +7,7 @@
 // it, so nothing measures text. Only the clock's text renders every minute.
 import {
   View, Text, PrivacyIndicators, StatusItems, useClock, formatTime, getApp, appName, windowTitle, windowIcon,
-  appMenuItems, windowMenuItems, useMenusWithSpeech, useNowPlaying, useBattery, BatteryGlyph, wm, t,
+  appMenuItems, windowMenuItems, useMenusWithSpeech, systemMenuItems, ownMenusWindow, useLinuxMenuRow, useNowPlaying, useBattery, BatteryGlyph, wm, t,
 } from '@lordos/sdk';
 import { useState } from 'react';
 import { Menu } from './Menu.jsx';
@@ -74,11 +74,15 @@ export function Island({ k, d, active, windows, focused, open, onApps, onQuick, 
   const menus = useMenusWithSpeech(active ? focused : null) || [];
   const front = active && focused ? windows.find((w) => w.id === focused && !w.minimized) : null;
   const app = front ? getApp(front.id) : null;
+  // (LordOS 0.8.9.6.3) a Linux app's menus are in its own window: ≡ shows LordOS's window menu for it, unless the
+  // person brought LordOS's menus back for that app (the window menu's "Show LordOS's menu row in this app")
+  const rowShown = useLinuxMenuRow(front);
+  const linuxOnly = !!front && ownMenusWindow(front) && !rowShown;
   const Icon = front ? windowIcon(front) : null;
   const minimized = active ? windows.filter((w) => w.minimized) : [];
   const playing = !!(media && media.playing && media.title);
   // the app's menus in one list: the app's own items, each of its menus as a section, then the window's
-  const appItems = front ? [
+  const appItems = linuxOnly ? systemMenuItems(front.id, { flavor: 'windows' }) : front ? [
     ...(app ? [{ label: appName(app), submenu: appMenuItems(front.id) }] : []),
     ...menus.map((m) => ({ label: m.label, submenu: m.items })),
     { label: windowTitle(front), submenu: windowMenuItems(front.id) },

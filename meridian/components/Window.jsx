@@ -5,19 +5,25 @@
 //   - LordOS apps and Linux apps that ask for the theme's frame get the title bar below.
 //   - A Linux app that draws its own frame (win.args.csd, decided on every render: it can change while open) gets only
 //     <AppHost>, and its right click on its own bar asks for the window menu (win.windowMenu = { x, y }).
+//   - (LordOS 0.8.9.6.3, "Linux apps: one menu bar") A right click on the title bar, Alt+Space and a Linux app's own bar
+//     open the window menu (win.windowMenu): LordOS's systemMenuItems for a Linux app, whose menus are its own; the
+//     Window menu (windowMenuItems) for LordOS's apps, as before. The island's ≡ shows the same for a Linux app.
 //   - A transparent app (the Terminal) has nothing behind its border: the border is drawn already mixed (solidOver) and
 //     <SeamCover> goes first in the title bar so fractional scales don't let the desktop through (GitHub #162).
 import {
   View, Text, WindowShell, AppHost, SeamCover, wm, getApp, windowTitle, windowIcon, windowMenuItems, useWindowButtons,
-  solidOver, t,
+  solidOver, t, systemMenuItems, openWindowMenu, ownMenusWindow,
 } from '@lordos/sdk';
 import { useState } from 'react';
 import { Menu } from './Menu.jsx';
 
 export const TITLE_H = 38;
 
+// the window menu's items: a Linux app's (its own menus are in its window) or a LordOS app's Window menu
+export const windowMenuOf = (win) => (ownMenusWindow(win) ? systemMenuItems(win.id, { flavor: 'windows' }) : windowMenuItems(win.id));
+
 export function Window({ t: k, win, focused }) {
-  const [menu, setMenu] = useState(null);
+  const menu = win.windowMenu;
   // this frame puts its buttons at the end; Settings → Desktop & Dock → Title bars → Window buttons can move them
   const buttons = useWindowButtons(false);
   const app = getApp(win.id);
@@ -26,7 +32,7 @@ export function Window({ t: k, win, focused }) {
     return (
       <WindowShell win={win} onMouseDown={() => wm.focus(win.id)} style={{ boxShadow: k.shadow }}>
         <AppHost id={win.id} focused={focused} />
-        {win.windowMenu && <Menu t={k} at={win.windowMenu} items={windowMenuItems(win.id)} onClose={() => wm.closeWindowMenu(win.id)} />}
+        {menu && <Menu t={k} at={menu} items={windowMenuOf(win)} onClose={() => wm.closeWindowMenu(win.id)} />}
       </WindowShell>
     );
   }
@@ -42,7 +48,7 @@ export function Window({ t: k, win, focused }) {
       border: `1px solid ${transparent ? solidOver(line, k.titleBg) : line}`,
     }}>
       <View onMouseDown={(e) => { if (!e.button) wm.beginMove(win.id); }} onDoubleClick={() => wm.toggleMaximize(win.id)}
-        onContextMenu={(e) => setMenu({ x: e.x, y: e.y })}
+        onContextMenu={(e) => openWindowMenu(win.id, { x: e.x, y: e.y })}
         style={{ height: TITLE_H, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 10,
           backgroundColor: k.titleBg, borderBottom: `1px solid ${k.separator}` }}>
         {transparent ? <SeamCover color={k.titleBg} below={2} /> : null}
@@ -53,7 +59,7 @@ export function Window({ t: k, win, focused }) {
         {buttons.atStart ? null : row}
       </View>
       <View style={{ flex: 1 }}><AppHost id={win.id} focused={focused} /></View>
-      {menu && <Menu t={k} at={menu} items={windowMenuItems(win.id)} onClose={() => setMenu(null)} />}
+      {menu && <Menu t={k} at={menu} items={windowMenuOf(win)} onClose={() => wm.closeWindowMenu(win.id)} />}
     </WindowShell>
   );
 }

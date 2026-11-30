@@ -13,7 +13,7 @@ colour schemes, four frame surfaces, hover edges and six wallpaper change effect
 | Author | **u/ExcuseOutside4981** (Reddit) |
 | Credits | Adapted for LordOS by the LordOS team; inspired by Caelestia Shell ([caelestia-dots/shell](https://github.com/caelestia-dots/shell)) |
 | License | MIT ([LICENSE](LICENSE)) |
-| Version | 1.0.0, for LordOS 0.8.9.6.3 or later |
+| Version | 1.1.0, for LordOS 0.8.9.6.3 or later |
 | Status | Community · unofficial: it runs with a community theme's restricted API |
 | Wallpaper | Anime · Shooting stars (`anime-15-shooting-stars`, LordOS's wallpaper catalog), while you haven't chosen one; its 1080p copy is bundled (`assets/`) until Settings → Wallpaper downloads the catalog's |
 | Reads | Bluetooth, sound, brightness, battery, what is playing, the notifications (`theme.json` `capabilities`) |
@@ -24,9 +24,18 @@ colour schemes, four frame surfaces, hover edges and six wallpaper change effect
 
 ## Install
 
-Download `celeste-1.0.0.zip` (from this repository's releases, or build it: `node tools/build.mjs celeste`), then in
+Download `celeste-1.1.0.zip` (from this repository's releases, or build it: `node tools/build.mjs celeste`), then in
 LordOS open **Settings → Appearance → Install from a File…**, choose it, confirm that you trust its author, and apply it.
 **Ctrl+Alt+Shift+Backspace** always brings Flow back.
+
+LordOS settings it follows (`theme.json` `supports`, LordOS 0.8.9.6.3): the accent, Transparency, the window buttons'
+size and side, the Window menu's tiling options, edge snapping and browsers' tabs in the title bar. It has no Dock,
+menu bar or Control Center, so Settings doesn't offer those for it.
+
+Window menu (1.1.0, LordOS 0.8.9.6.3's "Linux apps: one menu bar", `theme.json` `"windowMenu"`): a Linux app keeps only
+its own menus, with no strip of LordOS's under its title bar; the app's icon with a small ▾ in the title bar, a right
+click on the title and Alt+Space open LordOS's window menu (Restore, Move, Size, Snap, another display, Always on Top,
+Close), whose "Show LordOS's menu row in this app" brings the strip back for that app. LordOS's own apps keep their strip.
 
 ## What it can't do as a community theme
 
